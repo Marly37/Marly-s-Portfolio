@@ -41,32 +41,83 @@ const portfolioData = {
             title: 'EduTasker',
             stack: ['HTML5', 'CSS3', 'JavaScript'],
             accent: 'blue',
-            description:
-                'Web-based task management platform with user authentication and account handling.',
+            githubUrl: 'https://github.com/Marly37/EduTasker.git',
+            description: 'Web-based task management platform with user authentication and account handling.',
+            details:
+                'Designed to organize academic and personal tasks with structured client-side state, account workflows, and responsive UI styling.',
         },
         {
             id: 2,
             title: 'Matrix Solver',
             stack: ['Java', 'OOP', 'Algorithms'],
             accent: 'red',
-            description:
-                'Application for complex matrix calculations focused on algorithmic efficiency and clean OOP.',
+            githubUrl: 'https://github.com/Marly37/Matrix-Solver.git',
+            description: 'Application for complex matrix calculations focused on algorithmic efficiency and clean OOP.',
+            details:
+                'Built with modular object-oriented classes in Java to handle matrix operations cleanly and predictably.',
         },
         {
             id: 3,
             title: 'Music Player',
             stack: ['C++', 'GUI', 'File Handling'],
             accent: 'blue',
-            description:
-                'Interactive desktop music player built around state management and audio file handling.',
+            githubUrl: 'https://github.com/Marly37/Handmade-Spotify-.git',
+            description: 'Interactive desktop music player built around state management and audio file handling.',
+            details:
+                'Combines graphical interface controls with playback state tracking and local audio file management in C++.',
         },
         {
             id: 4,
             title: 'XO Game',
             stack: ['C++', 'Game Logic', 'UI'],
             accent: 'red',
+            githubUrl: 'https://github.com/Marly37/Game-Night.git',
+            description: 'Interactive Tic-Tac-Toe game featuring clean game-state logic and user interface.',
+            details:
+                'Implements win/draw state evaluation, turn management, and a clean interactive interface in C++.',
+        },
+        {
+            id: 5,
+            title: 'CS241: Cloud-Cluster CPU Scheduling Simulator',
+            stack: ['Java', 'OS Scheduling', 'Concurrency'],
+            accent: 'blue',
+            githubUrl: 'https://github.com/Marly37/Cloud-Cluster-CPU-Scheduling.git',
             description:
-                'Interactive Tic-Tac-Toe game featuring clean game-state logic and user interface.',
+                'A Java-based operating system CPU scheduling simulator designed for a cloud node executing mixed containerized workloads—balancing latency-sensitive interactive services (e.g., live web servers) and CPU-heavy batch jobs (e.g., PyTorch model training).',
+            details:
+                'Simulates multi-workload cloud node scheduling trade-offs between low-latency interactive requests and throughput-oriented batch execution.',
+        },
+        {
+            id: 6,
+            title: "Tech Titan's Financial Dashboard",
+            stack: ['Full-Stack', 'Data Visualization', 'Finance'],
+            accent: 'red',
+            githubUrl: 'https://github.com/Marly37/Tech-Titan-s.git',
+            description:
+                'A comprehensive, full-stack financial dashboard and budgeting application designed to help users track their income, expenses, budgets, and financial goals.',
+            details:
+                'Provides structured budgeting workflows, expense/income tracking, and goal progress views.',
+        },
+        {
+            id: 7,
+            title: 'Neon-Velocity',
+            stack: ['Unity', 'C#', 'Game Dev'],
+            accent: 'blue',
+            githubUrl: 'https://github.com/Marly37/Neon-Velocity.git',
+            description: 'Game development project car race with neon design (Unity).',
+            details:
+                'High-contrast neon-styled racing experience developed in Unity with custom gameplay mechanics.',
+        },
+        {
+            id: 8,
+            title: 'Baby-PhotoShop',
+            stack: ['C++', 'CLI', 'Image Processing'],
+            accent: 'red',
+            githubUrl: 'https://github.com/mariamemad347/Baby-PhotoShop.git',
+            description:
+                'A console-based mini Photoshop built in C++. It performs basic image editing operations — reading, processing, and saving images — all through command-line input. The goal is to understand how image manipulation works behind the scenes.',
+            details:
+                'Focuses on low-level image buffer parsing, pixel-level transformations, and file output from the command line.',
         },
     ],
 }
