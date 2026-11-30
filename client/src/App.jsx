@@ -64,7 +64,7 @@ const FALLBACK_DATA = {
       id: 'auc-english',
       title: 'English Course at AUC',
       period: 'Ongoing',
-      certificateImage: null,
+      certificateImage: '/AUC.jpeg',
     },
     {
       id: 'huawei-ai',
