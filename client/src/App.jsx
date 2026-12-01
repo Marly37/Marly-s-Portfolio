@@ -43,7 +43,7 @@ const FALLBACK_DATA = {
   role: 'AI Student · ICPC Competitor · Full-Stack & Creative Developer',
   location: 'Cairo, Egypt · marly.sameh18@gmail.com',
   summary:
-    'As a junior Artificial Intelligence student at the Faculty of Computers and Artificial Intelligence, Cairo University(FCAI- CU), I am deeply fascinated by the intersection of mathematics and intelligent systems. My strong foundation in core mathematics—spanning calculus, linear algebra, and statistics—sharpens my analytical thinking and provides a rigorous framework for understanding machine learning concepts, data analysis, and advanced algorithms.Complementing this theoretical background, I actively build my programming capabilities in Python and C++, applying logical problem - solving and algorithmic thinking to explore data - driven solutions and artificial intelligence.I am always eager to take on new challenges and deepen my expertise in the core principles of AI.',
+    'As a junior Artificial Intelligence student at the Faculty of Computers and Artificial Intelligence, Cairo University(FCAI- CU), I am deeply fascinated by the intersection of mathematics and intelligent systems.My strong foundation in core mathematics—spanning calculus, linear algebra, and statistics—sharpens my analytical thinking and provides a rigorous framework for understanding machine learning concepts, data analysis, and advanced algorithms.Complementing this theoretical background, I actively build my programming capabilities in Python and C++, applying logical problem - solving and algorithmic thinking to explore data - driven solutions and artificial intelligence.I am always eager to take on new challenges and deepen my expertise in the core principles of AI.',
   education: [
     {
       degree: 'B.Sc. in Computers & Artificial Intelligence',
@@ -64,7 +64,7 @@ const FALLBACK_DATA = {
       id: 'auc-english',
       title: 'English Course at AUC',
       period: 'Ongoing',
-      certificateImage: '/AUC.jpeg',
+      certificateImage: 'AUC.jpeg',
     },
     {
       id: 'huawei-ai',
@@ -387,8 +387,8 @@ export default function App() {
   const [previewCert, setPreviewCert] = useState(null)
   const [activeSection, setActiveSection] = useState('education')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [status, setStatus] = useState('')
+  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' })
+  const [contactStatus, setContactStatus] = useState({ state: 'idle', text: '' })
   const [spotlight, setSpotlight] = useState({ x: 50, y: 35 })
   const [scrollPercent, setScrollPercent] = useState(0)
   const scrollRef = useRef(0)
@@ -1051,37 +1051,82 @@ export default function App() {
                   {/* ...existing inputs and submit button... */}
                 </form>
               </section>
-              <form onSubmit={handleContactSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="rounded-xl border border-sky-500/30 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-sky-400"
-                />
-                <input
-                  type="email"
-                  placeholder="Your Email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="rounded-xl border border-rose-500/30 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-rose-400"
-                />
-                <textarea
-                  rows={4}
-                  placeholder="Write your message..."
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="rounded-xl border border-blue-500/30 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-sky-400 sm:col-span-2"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
-                  <button
-                    type="submit"
-                    className="cursor-pointer rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/60 hover:opacity-95"
-                  >
-                    Send Message
-                  </button>
-                  {status && <p className="text-sm font-medium text-sky-300">{status}</p>}
+              <form onSubmit={handleContactSubmit} className="mt-5 space-y-4">
+                <div>
+                  <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300">
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="Enter your name"
+                    value={contactForm.name}
+                    onChange={(e) =>
+                      setContactForm((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-400"
+                  />
                 </div>
+
+                <div>
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300">
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    value={contactForm.email}
+                    onChange={(e) =>
+                      setContactForm((prev) => ({ ...prev, email: e.target.value }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-400"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    required
+                    placeholder="Write your message here..."
+                    value={contactForm.message}
+                    onChange={(e) =>
+                      setContactForm((prev) => ({ ...prev, message: e.target.value }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-rose-400"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={contactStatus.state === 'sending'}
+                  className="rounded-xl bg-gradient-to-r from-sky-500 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {contactStatus.state === 'sending' ? 'Sending...' : 'Send Message'}
+                </button>
+
+                {contactStatus.text && (
+                  <p
+                    role="status"
+                    className={`text-xs font-medium ${contactStatus.state === 'success'
+                      ? 'text-emerald-400'
+                      : contactStatus.state === 'error'
+                        ? 'text-rose-400'
+                        : 'text-sky-300'
+                      }`}
+                  >
+                    {contactStatus.text}
+                  </p>
+                )}
               </form>
             </section>
             {/* Footer */}
