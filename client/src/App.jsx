@@ -43,7 +43,7 @@ const FALLBACK_DATA = {
   role: 'AI Student · ICPC Competitor · Full-Stack & Creative Developer',
   location: 'Cairo, Egypt · marly.sameh18@gmail.com',
   summary:
-    'Junior AI student at Cairo University with Gen-AI internship experience at CIB Egypt, ICPC problem-solving experience, and full-stack skills in React, Node.js, REST APIs, Python, C++, and Java.',
+    'As a junior Artificial Intelligence student at the Faculty of Computers and Artificial Intelligence, Cairo University(FCAI- CU), I am deeply fascinated by the intersection of mathematics and intelligent systems. My strong foundation in core mathematics—spanning calculus, linear algebra, and statistics—sharpens my analytical thinking and provides a rigorous framework for understanding machine learning concepts, data analysis, and advanced algorithms.Complementing this theoretical background, I actively build my programming capabilities in Python and C++, applying logical problem - solving and algorithmic thinking to explore data - driven solutions and artificial intelligence.I am always eager to take on new challenges and deepen my expertise in the core principles of AI.',
   education: [
     {
       degree: 'B.Sc. in Computers & Artificial Intelligence',
@@ -118,6 +118,7 @@ const FALLBACK_DATA = {
     { name: 'SQL', level: 'Relational Queries & Data', accent: 'red' },
     { name: 'C#', level: 'Database GUI & Neon Velocity Project', accent: 'blue' },
     { name: 'C', level: 'Computer Architecture Course', accent: 'red' },
+    { name: 'Assembly', level: 'Low-Level & Computer Architecture(MIPS)', accent: 'blue' },
   ],
   // Add GitHub URLs in githubUrl (e.g., 'https://github.com/username/repo') as you publish them
   projects: [
@@ -481,24 +482,45 @@ export default function App() {
   const visibleProjects =
     filter === 'all' ? data.projects : data.projects.filter((p) => p.accent === filter)
 
-  async function handleContactSubmit(e) {
+  const handleContactSubmit = async (e) => {
     e.preventDefault()
-    setStatus('Sending...')
+    setContactStatus({ state: 'sending', text: 'Sending your message...' })
+
     try {
-      const res = await fetch('http://localhost:5000/api/contact', {
+      const accessKey =
+        import.meta.env.VITE_WEB3FORMS_KEY || 'c342c595-2e4d-4276-9868-05a101421b04'
+
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio Message from ${contactForm.name}`,
+          from_name: 'Marly Portfolio Contact Form',
+          name: contactForm.name,
+          email: contactForm.email,
+          message: contactForm.message,
+        }),
       })
+
       const result = await res.json()
-      if (!res.ok) {
-        setStatus(result.error || 'Could not send message.')
-        return
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || 'Unable to send message.')
       }
-      setStatus(result.message)
-      setForm({ name: '', email: '', message: '' })
-    } catch {
-      setStatus('Backend offline—start server/index.js on port 5000 to test POST /api/contact.')
+
+      setContactStatus({
+        state: 'success',
+        text: 'Message sent! Thank you for reaching out.',
+      })
+      setContactForm({ name: '', email: '', message: '' })
+    } catch (err) {
+      setContactStatus({
+        state: 'error',
+        text: err.message || 'Could not send message. Please try again or email directly.',
+      })
     }
   }
 
@@ -614,11 +636,18 @@ export default function App() {
       <div className="relative z-10 mx-auto flex max-w-7xl gap-8 px-4 pt-6 pb-24 sm:px-6 lg:pt-10">
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="sticky top-8 rounded-2xl border border-sky-500/30 bg-[#070b1a]/80 p-5 shadow-xl backdrop-blur-md">
-            <div className="border-b border-slate-800/90 pb-4">
-              <p className="bg-gradient-to-r from-sky-300 to-rose-400 bg-clip-text text-sm font-extrabold tracking-wider text-transparent uppercase">
-                Marly Sameh
-              </p>
-              <p className="mt-1 text-xs text-slate-400">AI · ICPC · Full-Stack</p>
+            <div className="flex items-center gap-3 border-b border-slate-800/90 pb-4">
+              <img
+                src="/marly-profile.jpeg"
+                alt={data.name}
+                className="h-10 w-10 shrink-0 rounded-full border border-sky-400/50 object-cover object-top ring-1 ring-rose-500/40"
+              />
+              <div className="min-w-0">
+                <p className="truncate bg-gradient-to-r from-sky-300 to-rose-400 bg-clip-text text-sm font-extrabold tracking-wider text-transparent uppercase">
+                  Marly Sameh
+                </p>
+                <p className="mt-0.5 text-xs text-slate-400">AI · ICPC · Full-Stack</p>
+              </div>
             </div>
 
             <nav aria-label="Portfolio sections" className="mt-4 space-y-1.5">

@@ -14,7 +14,7 @@ const portfolioData = {
     location: 'Cairo, Egypt',
     email: 'marly.sameh18@gmail.com',
     summary:
-        'Junior AI student at Cairo University with Gen-AI internship experience at CIB Egypt, competitive programming background (ICPC), and full-stack skills across React, Node.js, REST APIs, Python, C++, and Java.',
+        'As a junior Artificial Intelligence student at the Faculty of Computers and Artificial Intelligence, Cairo University(FCAI- CU), I am deeply fascinated by the intersection of mathematics and intelligent systems.My strong foundation in core mathematics—spanning calculus, linear algebra, and statistics—sharpens my analytical thinking and provides a rigorous framework for understanding machine learning concepts, data analysis, and advanced algorithms.Complementing this theoretical background, I actively build my programming capabilities in Python and C++, applying logical problem - solving and algorithmic thinking to explore data - driven solutions and artificial intelligence.I am always eager to take on new challenges and deepen my expertise in the core principles of AI.',
     skills: [
         'React & Three.js',
         'HTML5 / CSS3 / JavaScript',
